@@ -1,0 +1,24 @@
+# -----------------------------------------------------------------------------
+# Python dependencies for the Trustworthy Steering project.
+#
+# Tested with Python 3.11 on Apple Silicon (M-series) macOS.
+#
+# IMPORTANT for M-series Macs:
+#   Install TensorFlow + the Metal GPU plugin with these EXACT lines:
+#       pip install tensorflow==2.16.2
+#       pip install tensorflow-metal==1.1.0
+#   They are listed below but kept first so the GPU plugin matches the TF build.
+# -----------------------------------------------------------------------------
+
+tensorflow==2.16.2
+tensorflow-metal==1.1.0    # Apple Silicon GPU acceleration; harmless elsewhere
+
+numpy>=1.26,<2.0           # pinned <2.0 for compatibility with TF 2.16
+pandas>=2.0
+scikit-learn>=1.3
+opencv-python>=4.8
+pillow>=10.0
+matplotlib>=3.7
+pyyaml>=6.0
+tqdm>=4.66
+imageio>=2.31           # writes the demo.gif in scripts/make_demo.py

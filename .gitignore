@@ -1,0 +1,46 @@
+# =============================================================================
+# .gitignore for SteerSense
+#
+# The goal: commit ONLY source code and documentation. The large dataset,
+# trained models, and generated outputs are reproducible by running the
+# scripts, so they do not belong in version control.
+# =============================================================================
+
+# --- dataset (large; downloaded by scripts/download_data.py) -----------------
+track/
+*.jpg
+*.jpeg
+*.png
+!docs/*.png            # exception: keep documentation images committed
+
+# --- training outputs & generated artifacts ---------------------------------
+artifacts/             # all script outputs (models, plots, reports)
+*.keras                # trained Keras models
+*.h5                   # trained models (older format)
+*.tflite               # converted TensorFlow Lite models
+_saved_model/          # intermediate SavedModel export
+*.mp4                  # demo videos
+*.gif                  # demo GIFs ...
+!docs/*.gif            # ... exception: keep the README demo GIF in docs/
+tb_logs/               # TensorBoard logs
+
+# --- python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- virtual environments ----------------------------------------------------
+.venv/
+venv/
+env/
+.conda/
+
+# --- os / editor / IDE -------------------------------------------------------
+.DS_Store              # macOS folder metadata
+Thumbs.db              # Windows
+.idea/                 # JetBrains IDEs
+.vscode/               # VS Code
+.cursor/               # Cursor
+*.swp                  # vim swap files

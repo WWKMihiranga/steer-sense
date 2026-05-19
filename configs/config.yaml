@@ -1,0 +1,44 @@
+# =============================================================================
+# Central configuration for the Trustworthy Steering project.
+# Every hyperparameter lives here. Code never hardcodes numbers.
+# =============================================================================
+
+seed: 42                      # global random seed for reproducibility
+
+data:
+  data_dir: "track"           # folder produced by scripts/download_data.py
+  log_name: "driving_log.csv" # the CSV inside data_dir
+  img_subdir: "IMG"           # folder with the camera frames
+  # --- steering histogram balancing (Day 2 fix) ---
+  num_bins: 25                # bins used to analyse the steering distribution
+  samples_per_bin: 300        # cap per bin -> kills the "always 0.0" bias
+  # --- side-camera trick ---
+  steering_correction: 0.15   # angle offset added/subtracted for left/right cams
+  # --- splits ---
+  test_size: 0.15             # fraction held out as the test set
+  val_size: 0.15              # fraction of the remaining data used for validation
+
+image:
+  # NVIDIA end-to-end paper input size. Do not change unless the model changes.
+  crop_top: 60                # rows removed from the top (sky / trees)
+  crop_bottom: 135            # rows kept up to here (cuts the car hood)
+  width: 200
+  height: 66
+  channels: 3
+
+train:
+  batch_size: 64
+  epochs: 30
+  learning_rate: 0.001
+  # training stops early if val loss does not improve for `patience` epochs
+  patience: 6
+  # how many augmented batches make up one epoch
+  steps_per_epoch: 300
+
+model:
+  # which architecture to build: "nvidia" | "nvidia_bn" | "mobilenet"
+  name: "nvidia"
+  dropout: 0.3                # used by nvidia_bn and mobilenet variants
+
+paths:
+  artifacts_dir: "artifacts"  # everything the project produces lands here
